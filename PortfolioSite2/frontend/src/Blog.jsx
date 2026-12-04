@@ -1,60 +1,33 @@
 ﻿import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import "./App.css";
-import {Link} from "react-router-dom";
-
-function formatDatum(datum) {
-    if (!datum) return "";
-    const parsed = new Date(datum);
-    if (Number.isNaN(parsed.getTime())) return datum;
-    return parsed.toLocaleDateString("nl-NL", {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-    });
-}
 
 function Blog() {
     const [blogs, setBlogs] = useState([]);
     const [loading, setLoading] = useState(true);
-    const [error, setError] = useState("");
+    const [error, setError] = useState(false);
+
+    const apiUrl = "http://localhost:5050/api/blog";
+
+    async function laadBlogs() {
+        try {
+            const response = await fetch(apiUrl);
+            if (!response.ok) {
+                throw new Error("Kon de blogs niet ophalen.");
+            }
+
+            const blogsLijst = await response.json();
+            setBlogs(blogsLijst);
+        } catch (err) {
+            console.error("Fout:", err);
+            setError(true);
+        } finally {
+            setLoading(false);
+        }
+    }
 
     useEffect(() => {
-        let cancelled = false;
-
-        async function laadBlogs() {
-            setLoading(true);
-            setError("");
-
-            try {
-                const response = await fetch("/api/blog", {
-                    credentials: "include",
-                });
-
-                if (!response.ok) {
-                    throw new Error("Kon de blogs niet ophalen.");
-                }
-
-                const data = await response.json();
-                if (!cancelled) {
-                    setBlogs(Array.isArray(data) ? data : []);
-                }
-            } catch (err) {
-                if (!cancelled) {
-                    setError("Er is een fout opgetreden bij het laden van de blogs.");
-                    console.error("Fout:", err);
-                }
-            } finally {
-                if (!cancelled) {
-                    setLoading(false);
-                }
-            }
-        }
-
         laadBlogs();
-
-        return () => {
-            cancelled = true;
-        };
     }, []);
 
     return (
@@ -78,23 +51,29 @@ function Blog() {
                     <div id="blogs-container">
                         {loading && <p>Blogs worden geladen...</p>}
 
-                        {!loading && error && <p className="foutmelding">{error}</p>}
+                        {!loading && error && (
+                            <p>Er is een fout opgetreden bij het laden van de blogs.</p>
+                        )}
 
                         {!loading && !error && blogs.length === 0 && (
                             <p>Geen blog posts gevonden.</p>
                         )}
 
-                        {!loading &&
-                            !error &&
-                            blogs.map((blog, index) => (
+                        {!loading && !error && blogs.map((blog, index) => {
+                            const Datum = new Date(blog.datum).toLocaleDateString("nl-NL", {
+                                year: "numeric",
+                                month: "long",
+                                day: "numeric",
+                            });
+
+                            return (
                                 <article key={blog.id ?? index} className="box">
                                     <h3>{blog.titel}</h3>
-                                    <p>
-                                        <small>geplaatst op: {formatDatum(blog.datum)}</small>
-                                    </p>
+                                    <p><small>geplaatst op: {Datum}</small></p>
                                     <p>{blog.inhoud}</p>
                                 </article>
-                            ))}
+                            );
+                        })}
                     </div>
                 </section>
             </main>

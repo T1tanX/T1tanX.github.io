@@ -1,56 +1,38 @@
 ﻿import { useEffect, useState } from "react";
-import {Link} from "react-router-dom";
+import { Link } from "react-router-dom";
 import "./App.css";
 
 function Projecten() {
-    const [projecten, setProjecten] = useState([]);
+    const [projectenData, setProjectenData] = useState([]);
     const [gekozenTaal, setGekozenTaal] = useState("alle");
     const [loading, setLoading] = useState(true);
-    const [error, setError] = useState("");
+    const [error, setError] = useState(false);
+
+    async function laadProjectenVanApi() {
+        try {
+            const response = await fetch("http://localhost:5050/api/projecten");
+            if (!response.ok) {
+                throw new Error("Kon geen verbinding maken met de API");
+            }
+
+            const data = await response.json();
+            setProjectenData(data);
+        } catch (err) {
+            console.error("Fout bij ophalen:", err);
+            setError(true);
+        } finally {
+            setLoading(false);
+        }
+    }
 
     useEffect(() => {
-        let cancelled = false;
-
-        async function laadProjectenVanApi() {
-            setLoading(true);
-            setError("");
-
-            try {
-                const response = await fetch("/api/projecten", {
-                    credentials: "include",
-                });
-
-                if (!response.ok) {
-                    throw new Error("Kon geen verbinding maken met de API");
-                }
-
-                const data = await response.json();
-                if (!cancelled) {
-                    setProjecten(Array.isArray(data) ? data : []);
-                }
-            } catch (err) {
-                if (!cancelled) {
-                    setError("Kan geen projecten laden uit de database.");
-                    console.error("Fout bij ophalen:", err);
-                }
-            } finally {
-                if (!cancelled) {
-                    setLoading(false);
-                }
-            }
-        }
-
         laadProjectenVanApi();
-
-        return () => {
-            cancelled = true;
-        };
     }, []);
 
     const gefilterdeProjecten =
         gekozenTaal === "alle"
-            ? projecten
-            : projecten.filter(
+            ? projectenData
+            : projectenData.filter(
                 (p) =>
                     p.categorie &&
                     p.categorie.toLowerCase().includes(gekozenTaal.toLowerCase())
@@ -93,29 +75,29 @@ function Projecten() {
                     <div id="projecten-container">
                         {loading && <p>Projecten laden...</p>}
 
-                        {!loading && error && <p className="foutmelding">{error}</p>}
+                        {!loading && error && (
+                            <p>Kan geen projecten laden uit de database.</p>
+                        )}
 
                         {!loading && !error && gefilterdeProjecten.length === 0 && (
                             <p>Geen projecten gevonden.</p>
                         )}
 
-                        {!loading &&
-                            !error &&
-                            gefilterdeProjecten.map((project, index) => (
-                                <article key={project.id ?? index} className="box">
-                                    <h3>{project.titel}</h3>
-                                    <p>{project.beschrijving}</p>
-                                    <ul>
-                                        <li>Categorie: <strong>{project.categorie}</strong></li>
-                                        <li>
-                                            Repository:{" "}
-                                            <a href={project.gitHubUrl} target="_blank" rel="noreferrer">
-                                                GitHub Link
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </article>
-                            ))}
+                        {!loading && !error && gefilterdeProjecten.map((project, index) => (
+                            <article key={project.id ?? index} className="box">
+                                <h3>{project.titel}</h3>
+                                <p>{project.beschrijving}</p>
+                                <ul>
+                                    <li>Categorie: <strong>{project.categorie}</strong></li>
+                                    <li>
+                                        Repository:{" "}
+                                        <a href={project.gitHubUrl} target="_blank" rel="noreferrer">
+                                            GitHub Link
+                                        </a>
+                                    </li>
+                                </ul>
+                            </article>
+                        ))}
                     </div>
                 </section>
             </main>

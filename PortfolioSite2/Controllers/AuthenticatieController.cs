@@ -1,6 +1,8 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Identity;
 using PortfolioSite2.DTOs;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
 
 namespace PortfolioSite2.Controllers;
 
@@ -112,5 +114,33 @@ public class AuthenticatieController : ControllerBase {
         return Ok(new { message = $"Rol '{huidigeRol}' gewijzigd naar '{nieuweRol}'." });
 
 
+    }
+    
+    [HttpGet("me")]
+    [Authorize]
+    public async Task<IActionResult> GetCurrentUser() {
+        var userName = User.Identity?.Name;
+        if (string.IsNullOrEmpty(userName)) {
+            return Unauthorized(new { message = "Niet ingelogd." });
+        }
+
+        var user = await _userManager.FindByNameAsync(userName);
+        if (user == null) {
+            return Unauthorized(new { message = "Gebruiker niet gevonden." });
+        }
+
+        var roles = await _userManager.GetRolesAsync(user);
+        return Ok(new {
+            isAuthenticated = true,
+            username = user.UserName,
+            email = user.Email,
+            roles = roles
+        });
+    }
+
+    [HttpPost("logout")]
+    public async Task<IActionResult> Logout() {
+        await _signInManager.SignOutAsync();
+        return Ok(new { message = "Uitgelogd." });
     }
 }
