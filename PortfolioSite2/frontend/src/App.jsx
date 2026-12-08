@@ -4,6 +4,8 @@ import Projecten from "./Projecten";
 import Blog from "./Blog";
 import Contact from "./Contact";
 import Profiel from "./Profiel";
+import Auth from "./Auth";
+import Edit from "./Edit"
 
 function App() {
   return (
@@ -13,7 +15,9 @@ function App() {
           <Route path="/projecten" element={<Projecten />} />
           <Route path="/blogs" element={<Blog />} />
           <Route path="/contact" element={<Contact />} />
-          <Route path="/profiel" element={<Profiel />} /> 
+          <Route path="/profiel" element={<Profiel />} />
+            <Route path="/login" element={<Auth/>} />
+            <Route path="/edit" element={<Edit/>} />
         </Routes>
       </BrowserRouter>
   );

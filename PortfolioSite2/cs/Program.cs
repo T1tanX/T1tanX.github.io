@@ -12,9 +12,11 @@ class Program {
         var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
         builder.Services.AddDbContext<ApplicationDbContext>(options => options.UseSqlServer(connectionString));
         
-        builder.Services.AddCors(options => {
-            options.AddPolicy("OpenCorsPolicy", policy => {
-                policy.AllowAnyOrigin()
+        builder.Services.AddCors(options =>
+        {
+            options.AddPolicy("FrontendCorsPolicy", policy =>
+            {
+                policy.WithOrigins("http://localhost:5173")
                     .AllowAnyMethod()
                     .AllowAnyHeader()
                     .AllowCredentials();
@@ -51,7 +53,9 @@ class Program {
         
         var app = builder.Build();
         
-        app.UseCors("OpenCorsPolicy");
+        app.UseCors("FrontendCorsPolicy");
+        app.UseAuthentication();
+        app.UseAuthorization();
         
         app.UseSwagger();
         app.UseSwaggerUI();

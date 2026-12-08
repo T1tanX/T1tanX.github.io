@@ -53,7 +53,7 @@ public class BlogController : ControllerBase{
         return Ok(new {message = "Blog updated successfully"});
     }
     
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = "Admin,Editor")]
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeleteBlog(int id) {
         var findblog = await _context.DeleteB(id);

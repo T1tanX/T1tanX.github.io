@@ -1,7 +1,10 @@
 ﻿import { Link } from "react-router-dom";
+import { useKanBewerken } from "./useKanBewerken";
 import "./App.css";
 
 function Profiel() {
+    const kanBewerken = useKanBewerken();
+    
     return (
         <>
             <header>
@@ -12,6 +15,10 @@ function Profiel() {
                         <li><Link to="/blogs" className="link_styling">blog overzicht</Link></li>
                         <li><Link to="/contact" className="link_styling">contact</Link></li>
                         <li><Link to="/profiel" className="link_styling active">profiel overzicht</Link></li>
+                        {kanBewerken && (
+                            <li><Link to="/edit" className="link_styling">edit</Link></li>
+                        )}
+                        <li><Link to="/login" className="link_styling_home">inloggen</Link></li>
                         <li><Link to="/" className="link_styling_home">home</Link></li>
                     </ul>
                 </nav>

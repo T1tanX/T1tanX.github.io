@@ -1,8 +1,10 @@
 ﻿import { useEffect, useState, useCallback } from "react";
 import "./App.css";
 import {Link} from "react-router-dom";
+import { useKanBewerken } from "./useKanBewerken";
 
 function Index() {
+    const kanBewerken = useKanBewerken();
     const [fact, setFact] = useState("");
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(false);
@@ -58,6 +60,10 @@ function Index() {
                         <li><Link to="/blogs" className="link_styling">blog overzicht</Link></li>
                         <li><Link to="/contact" className="link_styling">contact</Link></li>
                         <li><Link to="/profiel" className="link_styling">profiel overzicht</Link></li>
+                        {kanBewerken && (
+                            <li><Link to="/edit" className="link_styling">edit</Link></li>
+                        )}
+                        <li><Link to="/login" className="link_styling_home">inloggen</Link></li>
                         <li><Link to="/" className="link_styling_home active">home</Link></li>
                     </ul>
                 </nav>

@@ -1,6 +1,7 @@
 ﻿import { useState } from "react";
 import "./App.css";
 import {Link} from "react-router-dom";
+import { useKanBewerken } from "./useKanBewerken";
 
 function valideerVelden(naamText, emailText, berichtText) {
     const fouten = {
@@ -33,6 +34,7 @@ function valideerVelden(naamText, emailText, berichtText) {
 }
 
 function Contact() {
+    const kanBewerken = useKanBewerken();
     const [naam, setNaam] = useState("");
     const [email, setEmail] = useState("");
     const [bericht, setBericht] = useState("");
@@ -72,6 +74,10 @@ function Contact() {
                         <li><Link to="/blogs" className="link_styling">blog overzicht</Link></li>
                         <li><Link to="/contact" className="link_styling active">contact</Link></li>
                         <li><Link to="/profiel" className="link_styling">profiel overzicht</Link></li>
+                        {kanBewerken && (
+                            <li><Link to="/edit" className="link_styling">edit</Link></li>
+                        )}
+                        <li><Link to="/login" className="link_styling_home">inloggen</Link></li>
                         <li><Link to="/" className="link_styling_home">home</Link></li>
                     </ul>
                 </nav>

@@ -1,8 +1,10 @@
 ﻿import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import "./App.css";
+import { useKanBewerken } from "./useKanBewerken";
 
 function Blog() {
+    const kanBewerken = useKanBewerken();
     const [blogs, setBlogs] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(false);
@@ -40,6 +42,10 @@ function Blog() {
                         <li><Link to="/blogs" className="link_styling active">blog overzicht</Link></li>
                         <li><Link to="/contact" className="link_styling">contact</Link></li>
                         <li><Link to="/profiel" className="link_styling">profiel overzicht</Link></li>
+                        {kanBewerken && (
+                            <li><Link to="/edit" className="link_styling">edit</Link></li>
+                        )}
+                        <li><Link to="/login" className="link_styling_home">inloggen</Link></li>
                         <li><Link to="/" className="link_styling_home">home</Link></li>
                     </ul>
                 </nav>
