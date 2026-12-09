@@ -1,0 +1,18 @@
+﻿PORTEFOLIOSITE2 - DOCKER OVERZICHT
+
+URLs & Poorten:
+- Frontend (Nginx): http://localhost:3000
+  Staat in docker-compose.yaml bij frontend -> ports: "3000:80" (3000 = pc, 80 = Nginx in container) en EXPOSE 80 in frontend/Dockerfile.
+- API & Swagger: http://localhost:8080/swagger
+  API op poort 8080 op je pc via docker-compose.yaml (ports: "8080:8080").
+- SQL Server: localhost,1433 (database: PortfolioDB, volume: sql_data).
+
+Opnieuw opstarten / stoppen (vanuit C:\Users\tariq\RiderProjects\PortfolioSite2):
+- Stoppen: docker compose down (of Ctrl+C in actieve terminal; sql_data blijft bewaard)
+- Starten (zonder rebuild): docker compose up
+- Starten op achtergrond: docker compose up -d
+
+Na wijzigingen in code:
+- Frontend of .NET-API aangepast: docker compose up --build
+- Nieuwe EF Core migratie (vanuit PortfolioSite2\PortfolioSite2):
+  dotnet ef database update --connection "Server=localhost,1433;Database=PortfolioDB;User Id=sa;Password=SterkWachtwoord123!;TrustServerCertificate=True;"

@@ -60,7 +60,8 @@ class Program {
         app.UseSwagger();
         app.UseSwaggerUI();
         
-        app.Urls.Add("http://localhost:5050");
+        var urls = builder.Configuration["ASPNETCORE_URLS"] ?? "http://0.0.0.0:5050";
+        app.Urls.Add(urls);
         Console.WriteLine("http://localhost:5050/api/projecten");
         Console.WriteLine("http://localhost:5050/api/blog");
         Console.WriteLine("http://localhost:5050/swagger");
