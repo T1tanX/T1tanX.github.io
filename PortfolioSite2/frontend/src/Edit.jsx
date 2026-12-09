@@ -148,6 +148,10 @@ function Edit() {
             return;
         }
 
+        if (!window.confirm(`Weet je zeker dat je blog ${blogId} wilt verwijderen?`)) {
+            return;
+        }
+
         try {
             const response = await fetch(`${baseUrl}/blog/${blogId}`, {
                 method: "DELETE",
@@ -248,6 +252,10 @@ function Edit() {
 
         if (!projectId) {
             setMelding("Vul eerst een Project ID in om te verwijderen.");
+            return;
+        }
+
+        if (!window.confirm(`Weet je zeker dat je project ${projectId} wilt verwijderen?`)) {
             return;
         }
 
