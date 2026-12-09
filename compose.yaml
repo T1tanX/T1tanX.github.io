@@ -1,0 +1,46 @@
+﻿services:
+  frontend:
+    build:
+      context: ./PortfolioSite2/frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: http://localhost:8080
+    container_name: portfoliosite-frontend
+    depends_on:
+      - api
+    ports:
+      - "3000:80"
+
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: portfoliosite-sql
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "SterkWachtwoord123!"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sql_data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"SterkWachtwoord123!\" -C -Q \"SELECT 1\" || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: PortfolioSite2/Dockerfile
+    container_name: portfoliosite-api-compose
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: "Development"
+      ASPNETCORE_URLS: "http://+:8080"
+      ConnectionStrings__DefaultConnection: "Server=sqlserver,1433;Database=PortfolioDB;User Id=sa;Password=SterkWachtwoord123!;TrustServerCertificate=True;"
+
+volumes:
+  sql_data:
