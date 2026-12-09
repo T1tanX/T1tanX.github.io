@@ -3,7 +3,8 @@ import { Link } from "react-router-dom";
 import { useKanBewerken } from "./useKanBewerken";
 import "./App.css";
 
-const authBaseUrl = "http://localhost:5050/api/authenticatie";
+const apiBaseUrl = import.meta.env.VITE_API_URL || "http://localhost:5050";
+const authBaseUrl = `${apiBaseUrl}/api/authenticatie`;
 
 function Auth() {
     const kanBewerken = useKanBewerken();

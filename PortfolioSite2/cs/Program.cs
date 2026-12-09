@@ -16,7 +16,7 @@ class Program {
         {
             options.AddPolicy("FrontendCorsPolicy", policy =>
             {
-                policy.WithOrigins("http://localhost:5173")
+                policy.WithOrigins("http://localhost:5173", "http://localhost:3000")
                     .AllowAnyMethod()
                     .AllowAnyHeader()
                     .AllowCredentials();

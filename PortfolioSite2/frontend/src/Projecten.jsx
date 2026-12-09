@@ -10,9 +10,12 @@ function Projecten() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(false);
 
+    const apiBaseUrl = import.meta.env.VITE_API_URL || "http://localhost:5050";
+    const apiUrl = `${apiBaseUrl}/api/projecten`;
+
     async function laadProjectenVanApi() {
         try {
-            const response = await fetch("http://localhost:5050/api/projecten");
+            const response = await fetch(apiUrl);
             if (!response.ok) {
                 throw new Error("Kon geen verbinding maken met de API");
             }

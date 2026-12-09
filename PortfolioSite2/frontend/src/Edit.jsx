@@ -2,7 +2,8 @@
 import { Link } from "react-router-dom";
 import "./App.css";
 
-const baseUrl = "http://localhost:5050/api";
+const apiOrigin = import.meta.env.VITE_API_URL || "http://localhost:5050";
+const baseUrl = `${apiOrigin}/api`;
 const vandaag = new Date().toISOString().split("T")[0];
 
 function Edit() {

@@ -4,13 +4,16 @@ import { Link, useParams } from "react-router-dom";
 function BlogDetail() {
     const { id } = useParams();
     const [blog, setBlog] = useState(null);
-    const [status, setStatus] = useState("laden"); 
+    const [status, setStatus] = useState("laden");
+
+    const apiBaseUrl = import.meta.env.VITE_API_URL || "http://localhost:5050";
+    const apiUrl = `${apiBaseUrl}/api/blog`;
 
     useEffect(() => {
         let actief = true;
         setStatus("laden");
 
-        fetch(`http://localhost:5050/api/blog/${id}`)
+        fetch(`${apiUrl}/${id}`)
             .then((res) => {
                 if (res.status === 404) {
                     if (actief) setStatus("niet-gevonden");

@@ -9,7 +9,8 @@ function Blog() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(false);
 
-    const apiUrl = "http://localhost:5050/api/blog";
+    const apiBaseUrl = import.meta.env.VITE_API_URL || "http://localhost:5050";
+    const apiUrl = `${apiBaseUrl}/api/blog`;
 
     async function laadBlogs() {
         try {
