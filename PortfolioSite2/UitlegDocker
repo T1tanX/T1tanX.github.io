@@ -20,3 +20,6 @@ Na wijzigingen in code:
 Azure:  
 Frontend: https://ca-portfoliosite-frontend.livelypond-92e64389.germanywestcentral.azurecontainerapps.io/
 Backend API: https://ca-portfoliosite-api.livelypond-92e64389.germanywestcentral.azurecontainerapps.io/  
+
+Revisions:
+az containerapp update --name ca-portfoliosite-frontend --resource-group rg-portfoliosite2 --image acrportfoliosite2tariq2026.azurecr.io/portfoliosite-frontend:3a72f8eac83615f7f7315a41ad0b625b5f6eb934ef18eab0104cef3fd6eb34ea
