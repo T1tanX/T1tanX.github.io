@@ -16,3 +16,7 @@ Na wijzigingen in code:
 - Frontend of .NET-API aangepast: docker compose up --build
 - Nieuwe EF Core migratie (vanuit PortfolioSite2\PortfolioSite2):
   dotnet ef database update --connection "Server=localhost,1433;Database=PortfolioDB;User Id=sa;Password=SterkWachtwoord123!;TrustServerCertificate=True;"
+  
+Azure:  
+Frontend: https://ca-portfoliosite-frontend.livelypond-92e64389.germanywestcentral.azurecontainerapps.io/
+Backend API: https://ca-portfoliosite-api.livelypond-92e64389.germanywestcentral.azurecontainerapps.io/  

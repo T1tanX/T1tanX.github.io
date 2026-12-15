@@ -41,6 +41,9 @@
       ASPNETCORE_ENVIRONMENT: "Development"
       ASPNETCORE_URLS: "http://+:8080"
       ConnectionStrings__DefaultConnection: "Server=sqlserver,1433;Database=PortfolioDB;User Id=sa;Password=SterkWachtwoord123!;TrustServerCertificate=True;"
+      AdminSeed__Username: "TariqT"
+      AdminSeed__Email: "tariqt@gmail.com"
+      AdminSeed__Password: "Password123!"
 
 volumes:
   sql_data:

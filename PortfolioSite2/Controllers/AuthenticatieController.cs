@@ -78,6 +78,7 @@ public class AuthenticatieController : ControllerBase {
         return Ok(new {message = "Succesvol ingelogd!"});
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeleteData(string id) {
         var user = await _userManager.FindByIdAsync(id);
@@ -95,7 +96,8 @@ public class AuthenticatieController : ControllerBase {
         return Ok(new { message = "Gebruiker is succesvol verwijderd." });
 
     }
-
+    
+    [Authorize(Roles = "Admin")]
     [HttpPut("{username}/{huidigeRol}/{nieuweRol}")]
     public async Task<IActionResult> ChangeRole(string username, string huidigeRol, string nieuweRol) {
         string[] Rollen = ["Gast", "Editor", "Admin"];
