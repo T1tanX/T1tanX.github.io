@@ -1,0 +1,47 @@
+name: Build and Push Images to ACR
+
+on:
+  push:
+    branches:
+      - main
+
+env:
+  ACR_SERVER: acrportfoliosite2tariq2026.azurecr.io
+  API_IMAGE: acrportfoliosite2tariq2026.azurecr.io/portfoliosite-api:latest
+  FRONTEND_IMAGE: acrportfoliosite2tariq2026.azurecr.io/portfoliosite-frontend:latest
+  VITE_API_URL: https://ca-portfoliosite-api.livelypond-92e64389.germanywestcentral.azurecontainerapps.io
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to Azure Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.ACR_SERVER }}
+          username: ${{ secrets.ACR_USERNAME }}
+          password: ${{ secrets.ACR_PASSWORD }}
+
+      - name: Build and push API image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: PortfolioSite2/Dockerfile
+          push: true
+          tags: ${{ env.API_IMAGE }}
+
+      - name: Build and push Frontend image
+        uses: docker/build-push-action@v6
+        with:
+          context: PortfolioSite2/frontend
+          file: PortfolioSite2/frontend/Dockerfile
+          build-args: |
+            VITE_API_URL=${{ env.VITE_API_URL }}
+          push: true
+          tags: ${{ env.FRONTEND_IMAGE }}
