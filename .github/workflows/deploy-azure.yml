@@ -7,8 +7,6 @@ on:
 
 env:
   ACR_SERVER: acrportfoliosite2tariq2026.azurecr.io
-  API_IMAGE: acrportfoliosite2tariq2026.azurecr.io/portfoliosite-api:latest
-  FRONTEND_IMAGE: acrportfoliosite2tariq2026.azurecr.io/portfoliosite-frontend:latest
   VITE_API_URL: https://ca-portfoliosite-api.livelypond-92e64389.germanywestcentral.azurecontainerapps.io
 
 jobs:
@@ -34,7 +32,9 @@ jobs:
           context: .
           file: PortfolioSite2/Dockerfile
           push: true
-          tags: ${{ env.API_IMAGE }}
+          tags: |
+            ${{ env.ACR_SERVER }}/portfoliosite-api:${{ github.sha }}
+            ${{ env.ACR_SERVER }}/portfoliosite-api:latest
 
       - name: Build and push Frontend image
         uses: docker/build-push-action@v6
@@ -44,4 +44,6 @@ jobs:
           build-args: |
             VITE_API_URL=${{ env.VITE_API_URL }}
           push: true
-          tags: ${{ env.FRONTEND_IMAGE }}
+          tags: |
+            ${{ env.ACR_SERVER }}/portfoliosite-frontend:${{ github.sha }}
+            ${{ env.ACR_SERVER }}/portfoliosite-frontend:latest
